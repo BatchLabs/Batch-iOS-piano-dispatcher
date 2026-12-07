@@ -1,9 +1,8 @@
 import Batch
+@testable import BatchPianoDispatcher
 import InstantMock
 import PianoAnalytics
 import XCTest
-
-@testable import BatchPianoDispatcher
 
 final class BatchPianoDispatcherTests: XCTestCase {
     var dispatcher: BatchPianoDispatcher!
