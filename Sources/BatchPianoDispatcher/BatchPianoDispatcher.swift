@@ -111,10 +111,8 @@ public class BatchPianoDispatcher: NSObject, BatchEventDispatcherDelegate, Batch
     ///   - payload: The associated payload of the event
     public func dispatchEvent(with type: BatchEventDispatcherType, payload: BatchEventDispatcherPayload) {
         // Dispatch onSiteAds event
-        if enableOnSiteAdsEvents, type.shouldBeDispatchedAsOnSiteAd {
-            if let onSiteAdsEvent = buildPianoOnSiteAdsEvent(type: type, payload: payload) {
-                pianoSenderDelegate?.sendEvent(onSiteAdsEvent)
-            }
+        if enableOnSiteAdsEvents, type.shouldBeDispatchedAsOnSiteAd, let onSiteAdsEvent = buildPianoOnSiteAdsEvent(type: type, payload: payload) {
+            pianoSenderDelegate?.sendEvent(onSiteAdsEvent)
         }
 
         // Dispatch custom event if enabled
@@ -244,20 +242,19 @@ public class BatchPianoDispatcher: NSObject, BatchEventDispatcherDelegate, Batch
     ///   - tag: tag in the deeplink
     /// - Returns: The value for the tag
     private func getTagFromDeeplink(payload: BatchEventDispatcherPayload, tag: String) -> String? {
-        if let deeplink = payload.deeplink {
-            if let url = URL(string: deeplink.trimmingCharacters(in: .whitespacesAndNewlines)),
-               let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
-            {
-                // Get values from URL query parameters
-                if let value = valueFromComponent(from: components, key: tag) {
-                    return value
-                }
+        if let deeplink = payload.deeplink,
+           let url = URL(string: deeplink.trimmingCharacters(in: .whitespacesAndNewlines)),
+           let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
+        {
+            // Get values from URL query parameters
+            if let value = valueFromComponent(from: components, key: tag) {
+                return value
+            }
 
-                // Get values from URL fragment parameters
-                if let fragments = dictionaryForURLFragment(components.fragment) {
-                    if let value = fragments[tag] {
-                        return value
-                    }
+            // Get values from URL fragment parameters
+            if let fragments = dictionaryForURLFragment(components.fragment) {
+                if let value = fragments[tag] {
+                    return value
                 }
             }
         }
