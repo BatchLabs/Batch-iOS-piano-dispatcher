@@ -1,4 +1,3 @@
-[![Cocoapods](https://img.shields.io/cocoapods/v/BatchPianoDispatcher)](https://cocoapods.org/pods/BatchPianoDispatcher)
 [![Github Action](https://github.com/BatchLabs/Batch-iOS-piano-dispatcher/workflows/iOS%20CI/badge.svg)](https://github.com/BatchLabs/Batch-iOS-piano-dispatcher/actions?query=workflow%3A%22iOS+CI%22)
 
 Batch.com iOS Piano Event Dispatcher
@@ -23,6 +22,8 @@ You can find a guide explaining how to use the reported events [here](https://he
 # Installation
 
 ## CocoaPods
+
+CocoaPods trunk is read-only: 3.0.0 is the last version published there. New versions are only available through SPM or Carthage.
 
 ```
 pod 'BatchPianoDispatcher'

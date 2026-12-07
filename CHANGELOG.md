@@ -1,5 +1,10 @@
 CHANGELOG
 =========
+UPCOMING
+--------
+
+ * Stopped publishing to CocoaPods trunk, which is now read-only. Use SPM or Carthage.
+
 3.0.0
 -----
 
