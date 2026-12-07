@@ -3,7 +3,7 @@ CHANGELOG
 UPCOMING
 --------
 
- * Stopped publishing to CocoaPods trunk, which is now read-only. Use SPM or Carthage.
+ * Stopped publishing to CocoaPods trunk, which is now read-only. Use SPM instead.
 
 3.0.0
 -----
